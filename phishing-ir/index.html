@@ -988,7 +988,8 @@ const IPWHOIS={
  '198.51.100.61':{net:'SOF-BULLETHOST',org:'Balkan Bit Hosting EOOD',country:'BG',city:'Sofia',abuse:'abuse@balkanbit.example',asn:'AS64511'},
  '198.51.100.77':{net:'BUH-RESIDENTIAL-PROXY',org:'Residential proxy pool',country:'RO',city:'Bucharest',abuse:'abuse@proxypool.example',asn:'AS64520'},
  '198.51.100.150':{net:'SPAM-VPS-POOL',org:'Cheap VPS Pool Ltd.',country:'US',city:'Dallas',abuse:'abuse@cheapvps.example',asn:'AS64530'},
- '192.0.2.10':{net:'ARUNIKA-HQ-NAT',org:'PT Arunika Samudra Logistik (corporate internet egress)',country:'ID',city:'Jakarta',abuse:'it-security@arunikalogistik.co.id',asn:'AS64600'},
+ '192.0.2.10':{range:'192.0.2.0 - 192.0.2.31',net:'ARUNIKA-HQ-NAT',org:'PT Arunika Samudra Logistik (corporate internet egress)',country:'ID',city:'Jakarta',abuse:'it-security@arunikalogistik.co.id',asn:'AS64600'},
+ '192.0.2.88':{range:'192.0.2.64 - 192.0.2.127',net:'IDLOGFORUM-MAIL',org:'Perkumpulan Indo Logistics Forum (newsletter mail host)',country:'ID',city:'Surabaya',abuse:'admin@indologistics-forum.org',asn:'AS64612'},
  '40.107.215.81':{net:'MSFT-EOP-APAC',org:'Microsoft Corporation (Exchange Online Protection outbound)',country:'SG',city:'Singapore',abuse:'abuse@microsoft.com',asn:'AS8075'},
 };
 const DNSDB={
@@ -1236,7 +1237,7 @@ Pipes (|), redirects (>, >>) and wildcards (*) work. Tab completes paths, Up/Dow
  const reg=d=>{const p=d.toLowerCase().split('.');for(let i=0;i<p.length-1;i++){const c=p.slice(i).join('.');if(WHOIS[c])return c}return null};
  C.whois=ctx=>{const q=(ctx.argv[1]||'').toLowerCase().replace(/\[\.\]/g,'.');if(!q){ctx.err('Usage: whois <domain|ip>');return}
   if(/^\d+\.\d+\.\d+\.\d+$/.test(q)){const w=IPWHOIS[q];if(!w){ctx.out(`% No match for ${q} in the lab whois snapshot.`);return}
-   ctx.out(`% Lab RIR snapshot (23 Nov 2026)\ninetnum:        ${q.replace(/\.\d+$/,'.0')} - ${q.replace(/\.\d+$/,'.255')}\nnetname:        ${w.net}\norg-name:       ${w.org}\ncountry:        ${w.country}\ncity:           ${w.city}\norigin:         ${w.asn}\nabuse-mailbox:  ${w.abuse}`);return}
+   ctx.out(`% Lab RIR snapshot (23 Nov 2026)\ninetnum:        ${w.range||q.replace(/\.\d+$/,'.0')+' - '+q.replace(/\.\d+$/,'.255')}\nnetname:        ${w.net}\norg-name:       ${w.org}\ncountry:        ${w.country}\ncity:           ${w.city}\norigin:         ${w.asn}\nabuse-mailbox:  ${w.abuse}`);return}
   const k=reg(q);if(!k){ctx.out(`No match for "${q.toUpperCase()}" in the lab whois snapshot.`);return}const w=WHOIS[k];
   ctx.out(`   Domain Name: ${k.toUpperCase()}\n   Registrar: ${w.registrar}\n   Creation Date: ${w.created}\n   Updated Date: ${w.updated}\n   Registry Expiry Date: ${w.expires}\n   Registrant: ${w.registrant}\n   Domain Status: ${w.status}\n${w.ns.map(n=>'   Name Server: '+n.toUpperCase()).join('\n')}\n>>> Last update of WHOIS database: 2026-11-23T03:30:00Z <<<`)};
  C.dig=ctx=>{const a=ctx.argv.slice(1).filter(x=>!x.startsWith('+')&&!x.startsWith('@'));const name=(a[0]||'').toLowerCase().replace(/\[\.\]/g,'.').replace(/\.$/,'');const type=(a[1]||'A').toUpperCase();if(!name){ctx.err('Usage: dig <name> [A|MX|TXT|NS]');return}
