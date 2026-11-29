@@ -278,7 +278,7 @@ html.tema-biasa #menu.enter .item{animation:none}
  <div class="bar"><i></i></div>
 </div>
 
-<script src="materi.js?v=20261125w"></script>
+<script src="materi.js?v=20261129a"></script>
 <script>
 (()=>{
 const S=window.LAB_SECTIONS||window.LABSIBER_SECTIONS||[];
@@ -299,14 +299,13 @@ if(!S.length){document.querySelector('.tagline').textContent='Daftar materi gaga
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TINT={'cti-apt-profiling':'#e0368f','threat-hunting-lab':'#14b3ad','malware-analysis':'#ff8a3d','digital-forensic':'#8e5cf0','phishing':'#2bb3ff','incident-response':'#ff4d5e'};
+const TINT={'cti-apt-profiling':'#e0368f','threat-hunting-lab':'#14b3ad','malware-analysis':'#ff8a3d','digital-forensic':'#8e5cf0','phishing-ir':'#2bb3ff'};
 const GLYPH={
  'cti-apt-profiling':'<circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="15"/><path d="M8 32s9-12 24-12 24 12 24 12-9 12-24 12S8 32 8 32z"/><circle cx="32" cy="32" r="5" fill="currentColor"/>',
  'threat-hunting-lab':'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="9"/><path d="M32 2v16M32 46v16M2 32h16M46 32h16"/>',
  'malware-analysis':'<ellipse cx="32" cy="36" rx="13" ry="17"/><path d="M32 19v34M19 30H6M19 42H8M45 30h13M45 42h11M22 22l-8-8M42 22l8-8M24 52l-8 6M40 52l8 6"/><circle cx="32" cy="16" r="6"/>',
  'digital-forensic':'<circle cx="26" cy="26" r="18"/><path d="M39 39l19 19"/><path d="M18 28c0-6 4-10 8-10s8 4 8 10-3 10-3 10M22 30c0-3 2-5 4-5s4 2 4 5"/>',
- 'phishing':'<path d="M40 6v30a12 12 0 1 1-24 0v-4"/><path d="M16 32l-6 6M16 32l6 5"/><circle cx="40" cy="6" r="3"/>',
- 'incident-response':'<path d="M32 4l24 9v17c0 16-11 26-24 30C19 56 8 46 8 30V13z"/><path d="M32 18v18M32 44v2"/>'};
+ 'phishing-ir':'<path d="M40 6v30a12 12 0 1 1-24 0v-4"/><path d="M16 32l-6 6M16 32l6 5"/><circle cx="40" cy="6" r="3"/>'};
 const TIPS=[
  ['Tips','Baca dulu skenario dan tujuan lab sebelum menjawab. Bukti yang Anda butuhkan biasanya sudah disebut di sana.'],
  ['Tips','Catat waktu, host, dan indikator setiap temuan. Catatan itu yang akan menghubungkan satu section dengan section berikutnya.'],
@@ -324,6 +323,7 @@ function itemsFor(){
   const ready=!!s.lab;
   return [
    {key:'lab',label:'Buka lab',disabled:!ready,act:()=>launch(s)},
+   ...(s.labs||[]).map((l,j)=>({key:'lab'+(j+2),label:l.label,act:()=>launch(s,l.href,l.label)})),
    {key:'slides',label:'Presentasi',tag:s.slidesCount?String(s.slidesCount):'',disabled:!s.slides,act:()=>launch(s,s.slides,'Presentasi')},
    {key:'pdf',label:'Materi PDF',tag:s.pdf.length?String(s.pdf.length):'',disabled:!s.pdf.length,act:()=>{fileKind='pdf';go('files',0)}},
    {key:'sample',label:'Sample',tag:sampleList(s).length?(AUTO[s.slug]&&!s.sample.length?(AUTO[s.slug].size||'ZIP'):String(sampleList(s).length)):'',disabled:!sampleList(s).length,act:()=>{const L=sampleList(s);if(L.length===1&&L[0].auto){openFile(L[0])}else{fileKind='sample';go('files',0)}}},

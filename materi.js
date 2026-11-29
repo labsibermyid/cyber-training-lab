@@ -17,6 +17,7 @@
     detail    penjelasan singkat di panel
     facts     angka-angka kecil [nilai, keterangan]
     lab       alamat lab, atau null jika belum ada
+    labs      opsional, lab tambahan: [{ label: 'Lembar latihan', href: 'slug/lembar/' }]
     slides    alamat presentasi (presentasi/?d=<slug>), atau null
     pdf       daftar materi PDF:   { name: 'Judul', href: 'slug/materi/file.pdf', size: '2,1 MB' }
     sample    biarkan []. Cukup upload file bernama  sample.zip  ke folder  <slug>/sample/
@@ -117,32 +118,22 @@ window.LAB_SECTIONS = [
     ]
   },
   {
-    slug: 'phishing',
-    title: 'Phishing',
-    short: 'Phishing',
-    status: 'soon',
-    summary: 'Analisis email phishing, header, tautan, dan lampiran.',
-    detail: 'Section ini sedang disiapkan. Lab, materi PDF, dan sample akan muncul di sini begitu tersedia.',
-    facts: [],
-    lab: null,
-    slides: null,
-    pdf: [],
-    sample: [],
-    tools: [
-      // { name: 'Nama Tool', href: 'LINK_GOOGLE_DRIVE', size: '', note: '' }
-    ]
-  },
-  {
-    slug: 'incident-response',
-    title: 'Incident Response',
-    short: 'Incident Response',
-    status: 'soon',
-    summary: 'Menangani insiden dari deteksi, penahanan, sampai pemulihan dan laporan.',
-    detail: 'Section ini sedang disiapkan. Lab, materi PDF, dan sample akan muncul di sini begitu tersedia.',
-    facts: [],
-    lab: null,
-    slides: null,
-    pdf: [],
+    slug: 'phishing-ir',
+    title: 'Phishing & Incident Response',
+    short: 'Phishing & IR',
+    status: 'ready',
+    summary: 'Analisis email phishing, triage di SIEM, sampai penanganan insiden dan laporan.',
+    detail: 'Satu hari penuh di perusahaan fiktif PT Arunika Samudra Logistik: membaca email mentah dan header, membedah link AiTM dan lampiran ClickFix, mencari di Wazuh, menelusuri login Zimbra dan BEC, memeriksa laptop korban, lalu menahan insiden dan menulis laporan. Lab simulasi berisi tiga mesin; jawaban ditulis di lembar latihan.',
+    facts: [['10', 'bab materi'], ['2', 'lab case']],
+    lab: 'phishing-ir/',
+    labs: [
+      { label: 'Lembar latihan', href: 'phishing-ir/lembar/' }
+    ],
+    slides: 'presentasi/?d=phishing-ir',
+    slidesCount: 107,
+    pdf: [
+      { name: 'Phishing Analysis, Triage & Incident Response', href: 'phishing-ir/materi/Phishing-Triage-IR.pdf', size: '1,9 MB · 107 halaman' }
+    ],
     sample: [],
     tools: [
       // { name: 'Nama Tool', href: 'LINK_GOOGLE_DRIVE', size: '', note: '' }
