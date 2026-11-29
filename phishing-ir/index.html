@@ -438,19 +438,20 @@ table.kv{border-collapse:collapse;font-size:13.5px;width:100%;max-width:980px}
 .wz-ft{width:18px;height:18px;flex:none;display:grid;place-items:center;font:600 10px "Roboto Mono",monospace;color:#69707d;background:#e9edf3;border-radius:3px}
 .wz-fn{flex:1;min-width:0;text-align:left;border:0;background:none;padding:4px 2px;color:#343741;font:12.5px "Roboto Mono","IBM Plex Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .wz-fa{border:0;background:none;color:#006bb8;font-size:15px;line-height:1;padding:2px 4px;cursor:pointer;opacity:.55}.wz-side li:hover .wz-fa,.wz-t th .wz-fa{opacity:1}
-.wz-main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:8px 14px 6px;background:#fafbfd}
-.wz-hits{display:flex;align-items:center;gap:6px;font-size:15px;padding:2px 0 6px}.wz-hits b{font-size:17px}
-.wz-hist{flex:none;background:#fff;border:1px solid #d3dae6;border-radius:4px;padding:6px 10px 2px;margin-bottom:8px}.wz-hist svg{width:100%;height:110px;display:block}.wz-hl{color:#69707d;text-align:center}
-.wz-tw{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid #d3dae6;border-radius:4px}
+.wz-main{min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:8px 14px 10px;background:#fafbfd}
+.wz-hits{flex:none;display:flex;align-items:center;gap:6px;font-size:15px;padding:2px 0 6px}.wz-hits b{font-size:17px}
+.wz-hist{flex:none;background:#fff;border:1px solid #d3dae6;border-radius:4px;padding:6px 10px 2px;margin-bottom:8px}.wz-hist svg{width:100%;height:72px;display:block}.wz-hl{color:#69707d;text-align:center}
+.wz-tw .wz-t th{top:-8px}
+.wz-tw{flex:none;background:#fff;border:1px solid #d3dae6;border-radius:4px}
 .wz-t{border-collapse:collapse;width:100%;font-size:12.5px}
 .wz-t th{position:sticky;top:0;background:#fff;text-align:left;font-weight:600;padding:7px 8px;border-bottom:1px solid #d3dae6;white-space:nowrap;z-index:1}
-.wz-t td{padding:6px 8px;border-bottom:1px solid #eef1f5;vertical-align:top;max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wz-t td{padding:5px 8px;border-bottom:1px solid #eef1f5;vertical-align:top;max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wz-t tbody tr{cursor:pointer}.wz-t tbody tr:hover td{background:#f5f8fc}
 .wz-t .n{text-align:right;font-variant-numeric:tabular-nums}
 .wz-x{width:22px;color:#69707d}.wz-ts{white-space:nowrap;width:1%}th.wz-ts{cursor:pointer;color:#006bb8}
-td.wz-srct{white-space:normal;max-width:none}.wz-src{line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+td.wz-srct{white-space:normal;max-width:none}.wz-src{line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
 .wz-k{background:#e9edf3;border-radius:3px;padding:0 3px;font-weight:600;color:#343741}
-.wz-pg{display:flex;align-items:center;gap:10px;padding:6px 0 0;color:#343741}
+.wz-pg{flex:none;display:flex;align-items:center;gap:10px;padding:6px 0 0;color:#343741}
 .wz-empty{background:#fff;border:1px solid #d3dae6;border-radius:4px;padding:40px;text-align:center;color:#343741}
 .wz-pop{position:absolute;left:12px;right:8px;z-index:5;background:#fff;border:1px solid #c5cedb;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:10px 12px}
 .wz-pop header{display:flex;justify-content:space-between;align-items:center;font-family:"Roboto Mono",monospace;margin-bottom:4px;word-break:break-all}
@@ -1513,7 +1514,7 @@ function initSiem(p){
  const D=wzBuild();const ALLF=wzFields(D);
  const S=Object.assign({q:'',from:SCN.DAY+' 00:00:00',to:SCN.DAY+' 23:59:59',cols:[],desc:true,tab:'events'},store.get(ukey('wz-state'),{}));
  const save=()=>store.set(ukey('wz-state'),S);
- let res=null,page=0,fsearch='';const PS=50;
+ let res=null,page=0,fsearch='',keepScroll=false;const PS=50;
  p.innerHTML=`<div class="browser"><div class="bbar"><span class="bnav">‹ ›</span><span class="burl"><span class="lock">🔒</span><span class="burlt">https://wazuh.arunika.local/app/threat-hunting#/overview/?tab=general&amp;tabView=events</span></span></div>
  <div class="wzd">
   <header class="wz-top"><button class="wz-burger" type="button" aria-label="Menu">☰</button><span class="wz-logo">wazuh<b>.</b></span><nav class="wz-crumb"><span>Threat Hunting</span></nav><span class="wz-sp"></span><span class="wz-user" title="soc.analyst">SA</span></header>
@@ -1527,7 +1528,7 @@ function initSiem(p){
  inp.value=S.q;fi.value=S.from;ti.value=S.to;
  const run=()=>{const r=wzSearch(S.q,S.from,S.to);if(r.err){E.hidden=false;E.textContent=r.err;res={rows:[]};}else{E.hidden=!r.warn;E.textContent=r.warn;res=r}
   if(isNaN(wzTime(S.from))||isNaN(wzTime(S.to))){E.hidden=false;E.textContent='Invalid time. Use YYYY-MM-DD HH:MM:SS, e.g. '+SCN.DAY+' 09:13:00'}
-  page=0;save();draw()};
+  page=0;keepScroll=false;save();draw()};
  const fcell=(d,f)=>d[f]==null?'-':wzVal(d[f]);
  const srcSummary=d=>Object.keys(d).filter(k=>k!=='@t'&&k!=='timestamp'&&k!=='id'&&k!=='manager.name').sort((a,b)=>(a.startsWith('data.')?0:1)-(b.startsWith('data.')?0:1)).map(k=>`<span class="wz-k">${esc(k)}:</span> ${esc(wzVal(d[k]))}`).join(' ');
  const hist=rows=>{const lo=wzTime(S.from),hi=wzTime(S.to);if(isNaN(lo)||isNaN(hi)||hi<=lo)return '';const span=hi-lo;
@@ -1540,20 +1541,23 @@ function initSiem(p){
   const rows=S.desc?res.rows.slice().reverse():res.rows;const fields=wzFields(res.rows);const vis=fields.filter(f=>!fsearch||f.toLowerCase().includes(fsearch));
   const sel=S.cols.filter(c=>ALLF.includes(c));const avail=vis.filter(f=>!sel.includes(f));
   const np=Math.max(1,Math.ceil(rows.length/PS));if(page>=np)page=np-1;const pr=rows.slice(page*PS,page*PS+PS);
+  const _om=B.querySelector('.wz-main'),_st=_om?_om.scrollTop:0,_ss=B.querySelector('.wz-side')?B.querySelector('.wz-side').scrollTop:0;
   B.innerHTML=`<div class="wz-disc"><aside class="wz-side"><input class="wz-fs" placeholder="Search field names" aria-label="Search field names" value="${esc(fsearch)}">
    ${sel.length?`<div class="wz-sh">Selected fields</div><ul>${sel.map(f=>`<li data-f="${esc(f)}"><span class="wz-ft">${WZ_NUM.has(f)?'#':'t'}</span><button type="button" class="wz-fn">${esc(f)}</button><button type="button" class="wz-fa" data-rm="${esc(f)}" title="Remove column">⊖</button></li>`).join('')}</ul>`:''}
    <div class="wz-sh">Available fields <span>${avail.length}</span></div><ul>${avail.map(f=>`<li data-f="${esc(f)}"><span class="wz-ft">${f==='timestamp'?'🕒':WZ_NUM.has(f)?'#':'t'}</span><button type="button" class="wz-fn">${esc(f)}</button><button type="button" class="wz-fa" data-add="${esc(f)}" title="Add column">⊕</button></li>`).join('')}</ul></aside>
-   <section class="wz-main"><div class="wz-hits"><b class="cnt">${nf(rows.length)}</b> hits<span class="wz-sp"></span><button type="button" class="wz-btn" data-csv>⤓ Export Formatted</button></div>${hist(res.rows)}
+   <section class="wz-main"><div class="wz-hits"><b class="cnt">${nf(rows.length)}</b> hits<span class="wz-sp"></span><button type="button" class="wz-btn" data-chart aria-pressed="${S.chart!==false}">${S.chart===false?'Show chart':'Hide chart'}</button><button type="button" class="wz-btn" data-csv>⤓ Export Formatted</button></div>${S.chart===false?'':hist(res.rows)}
    ${rows.length?`<div class="wz-tw"><table class="wz-t"><thead><tr><th class="wz-x"></th><th class="wz-ts" data-sort>timestamp ${S.desc?'↓':'↑'}</th>${sel.length?sel.map(f=>`<th>${esc(f)} <button type="button" class="wz-fa" data-rm="${esc(f)}" title="Remove column">×</button></th>`).join(''):'<th>_source</th>'}</tr></thead>
    <tbody>${pr.map((d,i)=>`<tr data-i="${page*PS+i}"><td class="wz-x">›</td><td class="wz-ts">${wzFmt(d['@t'])}</td>${sel.length?sel.map(f=>`<td title="${esc(fcell(d,f))}">${esc(fcell(d,f))}</td>`).join(''):`<td class="wz-srct"><div class="wz-src">${srcSummary(d)}</div></td>`}</tr>`).join('')}</tbody></table></div>
    <div class="wz-pg"><button type="button" class="wz-btn" data-pg="-1" ${page?'':'disabled'}>‹</button><span>Page ${page+1} of ${np}</span><button type="button" class="wz-btn" data-pg="1" ${page<np-1?'':'disabled'}>›</button><span class="small">${PS} rows per page</span></div>`
    :`<div class="wz-empty"><b>No results match your search criteria</b><div class="small">Expand the time range or modify the query.</div></div>`}</section></div>`;
+  if(keepScroll){B.querySelector('.wz-main').scrollTop=_st;B.querySelector('.wz-side').scrollTop=_ss}keepScroll=true;
   const fs=B.querySelector('.wz-fs');fs.oninput=()=>{fsearch=fs.value.toLowerCase();const pos=fs.selectionStart;draw();const n=B.querySelector('.wz-fs');n.focus();n.setSelectionRange(pos,pos)};
   B.querySelectorAll('[data-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.cols.push(b.dataset.add);save();draw()});
   B.querySelectorAll('[data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.cols=S.cols.filter(c=>c!==b.dataset.rm);save();draw()});
   B.querySelectorAll('.wz-fn').forEach(b=>b.onclick=()=>fieldPop(b.closest('li').dataset.f,b));
   const so=B.querySelector('[data-sort]');if(so)so.onclick=()=>{S.desc=!S.desc;save();draw()};
-  B.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{page+=+b.dataset.pg;draw();B.querySelector('.wz-tw').scrollTop=0});
+  B.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{page+=+b.dataset.pg;draw();B.querySelector('.wz-main').scrollTop=0});
+  B.querySelector('[data-chart]').onclick=()=>{S.chart=S.chart===false;save();draw()};
   B.querySelectorAll('.wz-t tbody tr').forEach(tr=>tr.onclick=()=>flyout(rows[+tr.dataset.i]));
   B.querySelector('[data-csv]').onclick=()=>{if(!rows.length){toast('Nothing to export');return}const cs=['timestamp',...(sel.length?sel:['_source'])];const qq=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
    saveFile(`wazuh-alerts-events-${rows.length}.csv`,cs.join(',')+'\n'+rows.map(d=>cs.map(c=>qq(c==='timestamp'?wzFmt(d['@t']):c==='_source'?srcSummary(d).replace(/<[^>]+>/g,''):fcell(d,c))).join(',')).join('\n'),'text/csv');toast('CSV exported')}};
@@ -2140,7 +2144,7 @@ explorer:`<svg viewBox="0 0 48 48"><path d="M5 11h15l4 4h19v25H5z" fill="#f2b632
 };
 const APPS={
  mail:{t:'Zimbra: Phishing Reports — https://mail.arunikalogistik.co.id',w:[.03,.03,.92,.88],init:p=>initMail(p)},
- siem:{t:'Wazuh — https://wazuh.arunika.local',w:[.05,.05,.92,.88],init:p=>initSiem(p)},
+ siem:{t:'Wazuh — https://wazuh.arunika.local',w:[.05,.05,.92,.88],max:true,init:p=>initSiem(p)},
  admin:{t:'Zimbra Administration — https://mail.arunikalogistik.co.id:7071',w:[.05,.05,.9,.88],init:p=>initAdmin(p)},
  edr:{t:'EDR Console — https://edr.arunika.local',w:[.08,.07,.86,.84],init:p=>initEdr(p)},
  readme:{t:'README.txt - Notepad',w:[.22,.03,.56,.9],init:p=>initNotes(p,README_TXT,'README.txt')},
@@ -2254,6 +2258,7 @@ function openApp(s,k){const sm=s.el.querySelector('.startmenu');if(sm)sm.hidden=
  el.innerHTML=`<div class="wtb"><span class="ico">${ICON[k]}</span><span class="wtt">${esc(APPS[k].t)}</span><button type="button" class="wm" aria-label="Minimize"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg></button><button type="button" class="wz" aria-label="Maximize"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></button><button type="button" class="wx" aria-label="Close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.1"/></svg></button></div><div class="wbody"><div class="pane"></div></div>`;
  const host=s.el.querySelector('.wins');const [x,y,w,h]=APPS[k].w;host.appendChild(el);
  el.style.left=Math.round(host.clientWidth*x)+'px';el.style.top=Math.round(host.clientHeight*y)+'px';el.style.width=Math.round(host.clientWidth*w)+'px';el.style.height=Math.round(host.clientHeight*h)+'px';
+ if(APPS[k].max)el.classList.add('max');
  const W={el,open:true};s.WIN[k]=W;setTimeout(()=>el.classList.remove('opening'),300);
  const tb=el.querySelector('.wtb');
  el.addEventListener('pointerdown',()=>{if(+el.style.zIndex!==s.z)focusWin(s,k)});
