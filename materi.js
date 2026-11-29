@@ -132,7 +132,7 @@ window.LAB_SECTIONS = [
     slides: 'presentasi/?d=phishing-ir',
     slidesCount: 107,
     pdf: [
-      { name: 'Phishing Analysis, Triage & Incident Response', href: 'phishing-ir/materi/Phishing-Triage-IR.pdf', size: '1,9 MB · 107 halaman' }
+      { name: 'Phishing Analysis, Triage & Incident Response', href: 'phishing-ir/materi/Phishing-Triage-IR.pdf', size: '2,3 MB · 127 halaman' }
     ],
     sample: [],
     tools: [
